@@ -1,0 +1,43 @@
+import { css } from "@emotion/react";
+import bgSound from "../../assets/sound-on.png";
+
+export const stySoundWrapper = css`
+  position: fixed;
+  background-color: #a99d87;
+
+  width: 32px;
+  height: 32px;
+  bottom: 11.5%;
+  left: 8%;
+  transform: translate(-50%, 50%);
+  border-radius: 4px;
+  border: 2px solid #a99d87;
+  text-align: center;
+  line-height: 32px;
+  color: #f9f9f9;
+  z-index: 1;
+  cursor: pointer;
+
+  > .icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    background-image: url(${bgSound});
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  > .off {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-transform: uppercase;
+    font-size: 30px;
+    color: black;
+  }
+`;
