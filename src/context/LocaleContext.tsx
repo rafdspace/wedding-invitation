@@ -8,12 +8,12 @@ interface LocaleContextProps {
 }
 
 export const LocaleContext = createContext<LocaleContextProps>({
-  lang: "en",
+  lang: "id",
   setLang: () => {},
 });
 
 export const LocaleProvider = ({ children }: PropsWithChildren<unknown>) => {
-  const [lang, setLang] = useState<Lang>("en");
+  const [lang, setLang] = useState<Lang>("id");
 
   return (
     <LocaleContext.Provider value={{ lang, setLang }}>

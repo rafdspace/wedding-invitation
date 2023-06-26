@@ -35,9 +35,11 @@ export const styLandingInfo = css`
   }
 `;
 
-export const styLandingAction = css`
+export const styLandingAction = (isOpen?: boolean) => css`
   button {
     margin-top: 32px;
+
+    ${isOpen && `color:transparent; background: transparent`}
   }
 `;
 

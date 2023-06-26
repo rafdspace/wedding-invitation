@@ -1,5 +1,6 @@
 /** @jsxImportSource @emotion/react */
 import React, { useContext } from "react";
+import { useParams } from "react-router-dom";
 import { LocaleContext } from "../../context/LocaleContext";
 import Button from "../Button";
 import {
@@ -17,8 +18,16 @@ import {
   styLandingAction,
 } from "./styles";
 
-const LandingSection = () => {
+interface Props {
+  isOpen?: boolean;
+  onClickOpenInvitation: () => void;
+}
+
+const LandingSection = ({ isOpen, onClickOpenInvitation }: Props) => {
   const { lang } = useContext(LocaleContext);
+  const { to } = useParams();
+
+  const guestName = decodeURIComponent(to || "");
 
   return (
     <section css={styLanding}>
@@ -28,12 +37,12 @@ const LandingSection = () => {
           <h1>{txtBrideGroomName[lang]}</h1>
           <p>26 &#x2022; 08 &#x2022; 2023</p>
         </div>
-        <div css={styLandingAction}>
+        <div css={styLandingAction(isOpen)}>
           <div css={styLandingGuest}>
             <p>{txtFrom[lang]}</p>
-            <h4>{txtGuestPlaceholder[lang]}</h4>
+            <h4>{guestName ? guestName : txtGuestPlaceholder[lang]}</h4>
           </div>
-          <Button onClick={() => console.log("click")}>
+          <Button onClick={onClickOpenInvitation}>
             {txtLandingButton[lang]}
           </Button>
         </div>

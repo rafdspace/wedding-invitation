@@ -5,7 +5,7 @@ import { stySoundWrapper } from "./styles";
 const Sound = () => {
   const bgSound = require("./yellow.mp3");
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
 
   const playAudio = () => {
     setPlaying(!playing);
@@ -20,7 +20,7 @@ const Sound = () => {
 
   return (
     <div css={stySoundWrapper} onClick={playAudio}>
-      <audio ref={audioRef} src={bgSound} hidden autoPlay />
+      <audio ref={audioRef} src={bgSound} hidden />
       <div className="icon" />
       {!playing && <div className="off">\</div>}
     </div>

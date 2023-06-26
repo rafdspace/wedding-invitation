@@ -1,5 +1,5 @@
 /** @jsxImportSource @emotion/react */
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Global, css } from "@emotion/react";
 import LandingSection from "./Landing";
 import BrideGroom from "./BrideGroom";
@@ -88,14 +88,47 @@ const styContainer = css`
 `;
 
 const App: React.FC = () => {
+  const section2Ref = useRef<HTMLElement>(null);
+  const [isOpened, setIsOpened] = useState(false);
+
+  const scrollToSection2 = () => {
+    setIsOpened(true);
+
+    if (section2Ref.current)
+      section2Ref.current.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    // Add event listener to disable scrolling when the modal is open
+    if (!isOpened) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+
+    // Clean up the event listener on component unmount
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [isOpened]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <LocaleProvider>
       <GlobalStyles />
       <div css={styContainer}>
         <Sound />
         <LangSelector />
-        <LandingSection />
-        <SaveTheDate />
+        <LandingSection
+          isOpen={isOpened}
+          onClickOpenInvitation={scrollToSection2}
+        />
+        <section ref={section2Ref}>
+          <SaveTheDate />
+        </section>
         <BrideGroom />
         <Place />
         <section css={styCombineSections}>

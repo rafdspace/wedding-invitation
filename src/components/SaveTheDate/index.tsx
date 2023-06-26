@@ -13,7 +13,7 @@ const SaveTheDate = () => {
   const { lang } = useContext(LocaleContext);
 
   return (
-    <section css={stySaveDate}>
+    <div css={stySaveDate}>
       <div
         css={[
           stySaveDateContent({
@@ -40,7 +40,7 @@ const SaveTheDate = () => {
           styPadding("20px"),
         ]}
       ></div>
-    </section>
+    </div>
   );
 };
 

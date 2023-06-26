@@ -1,6 +1,6 @@
 import React from "react";
 
-import WeddingInvitation from "./components";
+import WeddingInvitation from "./routes";
 
 const App: React.FC = () => {
   return <WeddingInvitation />;
