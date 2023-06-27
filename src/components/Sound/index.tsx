@@ -20,7 +20,7 @@ const Sound = () => {
 
   return (
     <div css={stySoundWrapper} onClick={playAudio}>
-      <audio ref={audioRef} src={bgSound} hidden />
+      <audio ref={audioRef} src={bgSound} hidden loop />
       <div className="icon" />
       {!playing && <div className="off">\</div>}
     </div>
