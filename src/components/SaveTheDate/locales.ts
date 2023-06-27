@@ -19,6 +19,6 @@ export const txtMinutePlaceholder = {
 };
 
 export const txtSecondPlaceholder = {
-  id: "Detil",
+  id: "Detik",
   en: "Second",
 };

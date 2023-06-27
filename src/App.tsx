@@ -1,8 +1,7 @@
 import React from "react";
-
 import WeddingInvitation from "./routes";
 
-const App: React.FC = () => {
+const App = () => {
   return <WeddingInvitation />;
 };
 

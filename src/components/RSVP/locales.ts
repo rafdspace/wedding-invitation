@@ -36,3 +36,13 @@ export const txtInputWishesPlaceHolder = {
   id: "Kirimkan doa dan ucapan untuk pasangan yg berbahagia",
   en: "Send warm wishes to the happy couple",
 };
+
+export const txtSendingRSVP = {
+  id: "Sedang mengirim...",
+  en: "Sending...",
+};
+
+export const txtSendRSVP = {
+  id: "Kirim",
+  en: "Send",
+};

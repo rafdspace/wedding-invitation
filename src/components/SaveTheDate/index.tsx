@@ -24,10 +24,27 @@ const SaveTheDate = () => {
           styPadding("20px"),
         ]}
       ></div>
-      <div css={[stySaveDateContent({ position: "50%" }), styPadding("20px")]}>
-        <h4>{txtSaveTheDateTitle[lang]}</h4>
-        <p>26 &#x2022; 08 &#x2022; 2023</p>
-        <Countdown targetDate="2023-08-26T00:00:00" lang={lang} />
+      <div
+        css={[
+          stySaveDateContent({ position: "50%" }),
+          styPadding("20px"),
+          { minHeight: "170px", zIndex: 1, position: "relative" },
+        ]}
+      >
+        <div
+          css={[
+            {
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              transform: "translate(-50%, -50%)",
+            },
+          ]}
+        >
+          <h4>{txtSaveTheDateTitle[lang]}</h4>
+          <p>26 &#x2022; 08 &#x2022; 2023</p>
+          <Countdown targetDate="2023-08-26T00:00:00" lang={lang} />
+        </div>
       </div>
 
       <div

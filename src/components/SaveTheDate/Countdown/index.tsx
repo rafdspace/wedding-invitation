@@ -15,7 +15,7 @@ interface CountdownProps {
   lang?: Lang;
 }
 
-const Countdown: React.FC<CountdownProps> = ({ targetDate, lang = "id" }) => {
+const Countdown = ({ targetDate, lang = "id" }: CountdownProps) => {
   const calculateTimeLeft = (): any => {
     const difference = new Date(targetDate).getTime() - new Date().getTime();
     let timeLeft = {};

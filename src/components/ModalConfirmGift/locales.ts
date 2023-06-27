@@ -24,7 +24,7 @@ export const txtOkConfirmation = {
 };
 
 export const txtOkConfirming = {
-  id: "Sedangn mengonfirmasi...",
+  id: "Sedang mengonfirmasi...",
   en: "Confirming...",
 };
 

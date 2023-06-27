@@ -70,12 +70,14 @@ const GlobalStyles = () => {
           outline: none;
           font-size: 14px;
           height: 36px;
+          -webkit-appearance: none;
         }
 
         textarea {
           resize: vertical;
           height: 100px;
           font-family: "Open Sans", sans-serif;
+          -webkit-appearance: none;
         }
       `}
     />
@@ -87,34 +89,27 @@ const styContainer = css`
   max-width: 720px;
 `;
 
-const App: React.FC = () => {
+const App = () => {
   const section2Ref = useRef<HTMLElement>(null);
   const [isOpened, setIsOpened] = useState(false);
 
   const scrollToSection2 = () => {
     setIsOpened(true);
-
-    if (section2Ref.current)
-      section2Ref.current.scrollIntoView({ behavior: "smooth" });
   };
-
-  useEffect(() => {
-    // Add event listener to disable scrolling when the modal is open
-    if (!isOpened) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-
-    // Clean up the event listener on component unmount
-    return () => {
-      document.body.style.overflow = "auto";
-    };
-  }, [isOpened]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  useEffect(() => {
+    if (isOpened) {
+      setTimeout(() => {
+        if (section2Ref.current) {
+          section2Ref.current.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 100);
+    }
+  }, [isOpened]);
 
   return (
     <LocaleProvider>
@@ -126,16 +121,20 @@ const App: React.FC = () => {
           isOpen={isOpened}
           onClickOpenInvitation={scrollToSection2}
         />
-        <section ref={section2Ref}>
-          <SaveTheDate />
-        </section>
-        <BrideGroom />
-        <Place />
-        <section css={styCombineSections}>
-          <RSVP />
-          <Give />
-        </section>
-        <OurGallery />
+        {isOpened && (
+          <>
+            <section ref={section2Ref}>
+              <SaveTheDate />
+            </section>
+            <BrideGroom />
+            <Place />
+            <section css={styCombineSections}>
+              <RSVP />
+              <Give />
+            </section>
+            <OurGallery />
+          </>
+        )}
       </div>
     </LocaleProvider>
   );

@@ -24,6 +24,8 @@ import {
   txtSelectRSVPNotSure,
   txtSelectRSVPPlaceholder,
   txtSelectRSVPSure,
+  txtSendRSVP,
+  txtSendingRSVP,
 } from "./locales";
 import {
   styFormContainer,
@@ -44,7 +46,7 @@ type RSVPFormData = {
   wishes: string;
 };
 
-const RSVPSection: React.FC = () => {
+const RSVPSection = () => {
   const { lang } = useContext(LocaleContext);
   const [formData, setFormData] = useState<RSVPFormData>({
     name: "",
@@ -204,7 +206,7 @@ const RSVPSection: React.FC = () => {
             (formData.attendance === "Hadir!" && !formData.totalPeople)
           }
         >
-          {submitting ? "Sedang mengirim" : "Kirim"}
+          {submitting ? txtSendingRSVP[lang] : txtSendRSVP[lang]}
         </Button>
       </form>
 

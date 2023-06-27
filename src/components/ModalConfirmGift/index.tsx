@@ -9,7 +9,7 @@ import {
   styMoodalConfirmGiftTitle,
 } from "./styles";
 import Button from "../Button";
-import { WEDDING_GIFT_CONFIRMATION_URL } from "../../constants";
+import { ACCOUNT_INFO, WEDDING_GIFT_CONFIRMATION_URL } from "../../constants";
 import { Lang } from "../../context/LocaleContext";
 import {
   txtCancelConfirmation,
@@ -21,22 +21,11 @@ import {
   txtOkConfirming,
 } from "./locales";
 
-type Bank = {
-  id: number;
-  name: string;
-};
-
 type ModalConfirmGiftProps = {
   isOpen: boolean;
   lang?: Lang;
   onClose: () => void;
 };
-
-const banks: Bank[] = [
-  { id: 1, name: "Bank A" },
-  { id: 2, name: "Bank B" },
-  { id: 3, name: "Bank C" },
-];
 
 const ModalConfirmGift = ({
   isOpen,
@@ -138,9 +127,9 @@ const ModalConfirmGift = ({
             <option value="" disabled>
               {txtInputAccount[lang]}
             </option>
-            {banks.map((bank) => (
-              <option key={bank.name} value={bank.name}>
-                {bank.name}
+            {ACCOUNT_INFO.map(({ name, bank }) => (
+              <option key={bank} value={bank}>
+                {bank} a.n {name}
               </option>
             ))}
           </select>

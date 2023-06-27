@@ -14,11 +14,7 @@ import {
   txtGiveTitle,
 } from "./locales";
 import { styGiveCard } from "./styles";
-
-const ACCOUNT_INFO = [
-  { name: "Adila Salma Khansa", number: "093832039302", bank: "BCA" },
-  { name: "Rafdian Ramadhan", number: "32342352342", bank: "Gopay" },
-];
+import { ACCOUNT_INFO } from "../../constants";
 
 const Give = () => {
   const { lang } = useContext(LocaleContext);

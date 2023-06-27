@@ -7,15 +7,14 @@ export const stySoundWrapper = css`
 
   width: 32px;
   height: 32px;
-  bottom: 11.5%;
-  left: 8%;
-  transform: translate(-50%, 50%);
+  bottom: 60px;
+  transform: translate(-50%, -50%) translate(30px, 0px);
   border-radius: 4px;
   border: 2px solid #a99d87;
   text-align: center;
   line-height: 32px;
   color: #f9f9f9;
-  z-index: 1;
+  z-index: 2;
   cursor: pointer;
 
   > .icon {
