@@ -115,7 +115,7 @@ const App = () => {
     <LocaleProvider>
       <GlobalStyles />
       <div css={styContainer}>
-        <Sound />
+        <Sound isOpened={isOpened} />
         <LangSelector />
         <LandingSection
           isOpen={isOpened}

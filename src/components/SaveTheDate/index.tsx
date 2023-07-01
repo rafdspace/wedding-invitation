@@ -23,7 +23,7 @@ const SaveTheDate = () => {
           }),
           styPadding("20px"),
         ]}
-      ></div>
+      />
       <div
         css={[
           stySaveDateContent({ position: "50%" }),
@@ -38,6 +38,7 @@ const SaveTheDate = () => {
               top: "50%",
               left: "50%",
               transform: "translate(-50%, -50%)",
+              width: "100%",
             },
           ]}
         >
@@ -56,7 +57,7 @@ const SaveTheDate = () => {
           }),
           styPadding("20px"),
         ]}
-      ></div>
+      />
     </div>
   );
 };

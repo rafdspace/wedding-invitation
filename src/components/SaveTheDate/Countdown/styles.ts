@@ -3,7 +3,7 @@ import { css } from "@emotion/react";
 export const styCountdown = css`
   width: 75%%;
   margin: auto;
-  max-width: 350px;
+  max-width: 320px;
 
   > div {
     display: flex;

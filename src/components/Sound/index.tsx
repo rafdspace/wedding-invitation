@@ -2,21 +2,36 @@
 import React, { useEffect, useRef, useState } from "react";
 import { stySoundWrapper } from "./styles";
 
-const Sound = () => {
+interface Props {
+  isOpened?: boolean;
+}
+const Sound = ({ isOpened = false }: Props) => {
   const bgSound = require("./yellow.mp3");
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
+
+  const firstPlay = useRef(false);
 
   const playAudio = () => {
     setPlaying(!playing);
   };
 
   useEffect(() => {
-    if (audioRef.current) {
-      if (playing) audioRef.current.play();
-      else audioRef.current.pause();
+    if (audioRef.current && firstPlay.current) {
+      if (playing) {
+        audioRef.current.play();
+      } else audioRef.current.pause();
     }
   }, [playing]);
+
+  useEffect(() => {
+    if (isOpened)
+      if (audioRef.current && !firstPlay.current) {
+        firstPlay.current = true;
+        audioRef.current.play();
+        setPlaying(true);
+      }
+  }, [isOpened, playing]);
 
   return (
     <div css={stySoundWrapper} onClick={playAudio}>
