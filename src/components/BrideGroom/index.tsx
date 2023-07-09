@@ -33,7 +33,7 @@ const BrideGroom = () => {
       <div css={stySectionTitle}>
         <h1>{txtBrideGroomTitle[lang]}</h1>
       </div>
-      <div css={styPadding("32px 0")}>
+      <div css={styPadding("24px 0")}>
         <div css={[styBrideWrapperFlip, styPadding("16px 0")]}>
           <div css={styBrideProfile}>
             <h4>{txtBrideName[lang]}</h4>

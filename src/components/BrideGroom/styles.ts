@@ -36,9 +36,13 @@ export const styBrideProfile = css`
     padding: 2px 0;
     border-bottom: 0.2px solid #6b6445;
 
-    font-size: 20px;
+    font-size: 16px;
     font-family: "Bodoni Moda", serif;
     font-weight: 100;
+
+    @media (min-width: 350px) {
+      font-size: 20px;
+    }
   }
 
   .child {
@@ -51,8 +55,8 @@ export const styBridePhoto = css`
   flex-basis: 50%;
 
   div {
-    width: 150px;
-    height: 150px;
+    width: 100px;
+    height: 100px;
     background: black;
     margin-left: auto;
     border-radius: 50%;
@@ -63,6 +67,11 @@ export const styBridePhoto = css`
       border-radius: 50%;
       object-fit: cover;
     }
+
+    @media (min-width: 350px) {
+      width: 150px;
+      height: 150px;
+    }
   }
 `;
 
@@ -70,8 +79,8 @@ export const styBridePhotoFlip = css`
   flex-basis: 50%;
 
   div {
-    width: 150px;
-    height: 150px;
+    width: 100px;
+    height: 100px;
     background: black;
     margin-right: auto;
     border-radius: 50%;
@@ -81,6 +90,11 @@ export const styBridePhotoFlip = css`
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
+    }
+
+    @media (min-width: 350px) {
+      width: 150px;
+      height: 150px;
     }
   }
 `;

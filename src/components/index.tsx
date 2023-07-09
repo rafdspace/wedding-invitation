@@ -27,34 +27,35 @@ const GlobalStyles = () => {
           margin: 0;
           padding: 0;
           font-family: "Open Sans", sans-serif;
+          background-color: black;
         }
 
         h1 {
-          font-size: 32px;
+          font-size: 30px;
         }
 
         h2 {
-          font-size: 22px;
-        }
-
-        h3 {
           font-size: 20px;
         }
 
-        h4 {
+        h3 {
           font-size: 18px;
         }
 
-        h5 {
+        h4 {
           font-size: 16px;
         }
 
-        h6 {
+        h5 {
           font-size: 14px;
         }
 
+        h6 {
+          font-size: 12px;
+        }
+
         p {
-          font-size: 14px;
+          font-size: 12px;
           font-weight: 100;
         }
 
@@ -68,9 +69,13 @@ const GlobalStyles = () => {
           border-radius: 4px;
           line-height: 1.4;
           outline: none;
-          font-size: 14px;
+          font-size: 12px;
           height: 36px;
           -webkit-appearance: none;
+        }
+
+        select {
+          color: black;
         }
 
         textarea {
@@ -78,6 +83,31 @@ const GlobalStyles = () => {
           height: 100px;
           font-family: "Open Sans", sans-serif;
           -webkit-appearance: none;
+        }
+
+        @media (min-width: 350px) {
+          h1 {
+            font-size: 32px;
+          }
+          h2 {
+            font-size: 22px;
+          }
+          h3 {
+            font-size: 20px;
+          }
+          h4 {
+            font-size: 18px;
+          }
+          h5 {
+            font-size: 16px;
+          }
+          h6 {
+            font-size: 14px;
+          }
+          p {
+            font-size: 14px;
+            font-weight: 100;
+          }
         }
       `}
     />

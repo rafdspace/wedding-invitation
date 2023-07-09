@@ -211,15 +211,18 @@ const RSVPSection = () => {
       </form>
 
       <div css={styWishListConatiner}>
-        {wishList.map((item, idx) => (
-          <div css={styWishesCard} key={idx}>
-            <p className="name">{item.Name}</p>
-            <p className="message">{item.Wishes}</p>
-            <p className="timestamp">
-              {formatTimestamp(new Date(item.Time), lang)}
-            </p>
-          </div>
-        ))}
+        {wishList.map((item, idx) => {
+          if (!item.Wishes) return null;
+          return (
+            <div css={styWishesCard} key={idx}>
+              <p className="name">{item.Name}</p>
+              <p className="message">{item.Wishes}</p>
+              <p className="timestamp">
+                {formatTimestamp(new Date(item.Time), lang)}
+              </p>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

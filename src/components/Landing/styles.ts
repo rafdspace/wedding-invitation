@@ -14,7 +14,7 @@ export const styLanding = css`
 `;
 
 export const styLandingWrapper = css`
-  padding: 30px 20px;
+  padding: 30px 20px 75px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -28,17 +28,29 @@ export const styLandingInfo = css`
   }
 
   h1 {
-    font-size: 52px;
     font-family: "Dancing Script", cursive;
     font-weight: 700;
     margin: 0;
+    font-size: 36px;
+
+    @media (min-width: 350px) {
+      font-size: 52px;
+    }
   }
 `;
 
 export const styLandingAction = (isOpen?: boolean) => css`
   button {
-    margin-top: 32px;
+    margin-top: 28px;
 
+    width: 180px;
+    padding: 12px;
+
+    @media (min-width: 350px) {
+      margin-top: 32px;
+      width: 240px;
+      padding: 16px;
+    }
     ${isOpen && `color:transparent; background: transparent`}
   }
 `;

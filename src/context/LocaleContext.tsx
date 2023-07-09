@@ -8,7 +8,7 @@ interface LocaleContextProps {
 }
 
 export const LocaleContext = createContext<LocaleContextProps>({
-  lang: "id",
+  lang: "en",
   setLang: () => {},
 });
 

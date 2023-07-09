@@ -10,7 +10,7 @@ export const txtGiveDescription = {
 
 export const txtGiveNote = {
   id: "Mohon maaf, dikarenakan keterbatasan tempat penyimpanan, kami hanya menerima hadiah berupa uang tunai melalui rekening di atas. Terima kasih!",
-  en: "We apologise, due to the limited space we currently have, we only accept gifts in cash through the above accounts. Thank you!",
+  en: "We sincerely apologize, due to our limited space, we kindly request gifts in the form of monetary contributions through the above mentioned accounts. Thank you for your understanding and support!",
 };
 
 export const txtConfirmationButton = {

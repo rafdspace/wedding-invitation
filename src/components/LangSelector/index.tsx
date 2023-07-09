@@ -19,7 +19,7 @@ const LangSelector = () => {
 
   return (
     <div css={styLangSelectorWrapper} onClick={handleChangeLang}>
-      <div>{lang}</div>
+      <div>{lang === "en" ? "id" : "en"}</div>
     </div>
   );
 };
