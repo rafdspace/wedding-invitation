@@ -11,6 +11,7 @@ const WeddingRoute = () => {
       <Routes>
         <Route path="/" element={<Component />} />
         <Route path="/guest/:to" element={<Component />} />
+        <Route path="/to/:to" element={<Component />} />
         <Route
           path="*"
           element={<ErrorView text="Uh-oh, you're lost somewhere" />}
