@@ -22,7 +22,7 @@ const Give = () => {
   const { lang } = useContext(LocaleContext);
   const location = useLocation();
 
-  const isGuestRoute = location.pathname === "/guest";
+  const isGuestRoute = location.pathname.includes("/guest/");
   const [value, copy] = useCopyToClipboard();
   const [isOpemModalConfirm, setIsOpenModalCOnfirm] = useState(false);
 
