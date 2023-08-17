@@ -26,6 +26,7 @@ import {
   txtSelectRSVPSure,
   txtSendRSVP,
   txtSendingRSVP,
+  txtSentRSVP,
 } from "./locales";
 import {
   styFormContainer,
@@ -58,6 +59,7 @@ const RSVPSection = () => {
   const [wishList, setWishList] = useState<WishesData[]>([]);
 
   const isCalledOnce = useRef(false);
+  const isConfirmOnce = useRef(false);
 
   const handleInputChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -128,6 +130,7 @@ const RSVPSection = () => {
 
       if (response.ok) {
         console.log("Data inserted successfully");
+        isConfirmOnce.current = true;
         handleGetWishesData();
       } else {
         console.error("Failed to insert data");
@@ -206,7 +209,11 @@ const RSVPSection = () => {
             (formData.attendance === "Hadir!" && !formData.totalPeople)
           }
         >
-          {submitting ? txtSendingRSVP[lang] : txtSendRSVP[lang]}
+          {submitting
+            ? txtSendingRSVP[lang]
+            : isConfirmOnce.current
+            ? txtSentRSVP[lang]
+            : txtSendRSVP[lang]}
         </Button>
       </form>
 

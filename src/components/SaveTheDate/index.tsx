@@ -44,7 +44,7 @@ const SaveTheDate = () => {
         >
           <h4>{txtSaveTheDateTitle[lang]}</h4>
           <p>26 &#x2022; 08 &#x2022; 2023</p>
-          <Countdown targetDate="2023-08-26T00:00:00" lang={lang} />
+          <Countdown targetDate="2023-08-26T16:30:00" lang={lang} />
         </div>
       </div>
 

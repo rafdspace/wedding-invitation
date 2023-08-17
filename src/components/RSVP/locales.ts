@@ -37,6 +37,11 @@ export const txtInputWishesPlaceHolder = {
   en: "Send warm wishes to the happy couple",
 };
 
+export const txtSentRSVP = {
+  id: "Terkirim!",
+  en: "Sent!",
+};
+
 export const txtSendingRSVP = {
   id: "Sedang mengirim...",
   en: "Sending...",
