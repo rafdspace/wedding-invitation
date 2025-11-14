@@ -43,7 +43,7 @@ const Countdown = ({ targetDate, lang = "id" }: CountdownProps) => {
   });
 
   const addLeadingZero = (value: number): string => {
-    return value < 10 ? `0${value}` : value.toString();
+    return '0'
   };
 
   return (
